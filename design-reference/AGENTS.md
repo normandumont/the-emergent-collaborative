@@ -1,10 +1,19 @@
 # figma-make-app
 
-React + Vite + Tailwind CSS project running inside Figma Make.
+## Scope
+
+This directory is a separate React + Vite + Tailwind CSS Figma Make reference,
+not Meridian Station's Astro application. These technical instructions apply only
+inside `design-reference\`; [root governance](../AGENTS.md) still governs approval
+boundaries. Do not port its framework/dependencies or run its install/publishing
+helpers as part of application work without explicit scope approval.
 
 ## Development Server
 
-A Vite development server is **already running** on `$PORT` (default 8443). You don't need to start it manually.
+Inside the original Figma Make environment, a preview server may be supplied on
+`$PORT` (default 8443). This does not establish that a server is running in a local
+checkout. Verify the actual environment; do not assume a preview or start one for
+documentation-only work.
 
 - Preview URL: The user can access the running app through the preview panel
 - Hot reload: Changes to source files are reflected immediately

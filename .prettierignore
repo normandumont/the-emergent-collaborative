@@ -1,5 +1,5 @@
-docs/
-Agents.md
+docs/*
+!docs/DEVELOPMENT_WORKFLOW.md
 ProductUpdatePrompt-v001.md
 public/
 src/assets/

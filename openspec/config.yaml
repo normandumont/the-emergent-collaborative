@@ -1,0 +1,16 @@
+schema: spec-driven
+
+context: |
+  Meridian Station is an existing codebase, not a greenfield platform.
+  Read AGENTS.md for enduring constraints and approval boundaries, and
+  docs/DEVELOPMENT_WORKFLOW.md for lifecycle, escalation, and traceability.
+  docs/RELEASE_READINESS.md alone owns publication/operational release decisions.
+  Link existing requirements/runbooks; do not duplicate background documentation.
+  Skills are personal/global, not vendored. Keep the standard spec-driven schema.
+
+rules:
+  proposal:
+    - State scope, exclusions, affected data/services, acceptance criteria, and separately required operational approvals.
+    - Link existing requirement/decision identifiers; distinguish observations, approved requirements, and proposals.
+  tasks:
+    - Link tasks to requirement/scenario or acceptance identifiers and state how completion is verified.

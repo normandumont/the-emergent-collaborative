@@ -1,5 +1,16 @@
 # RAG readiness record
 
+## Authority and evidence date
+
+This is the preserved hardening/validation record, not a fresh certification of
+the current source or remote service. Under the 3 December 2026 methodology,
+the [release register](RELEASE_READINESS.md#current-release-register---3-december-2026)
+owns release decisions and unknown historical approval status. `rag-preview-ready`
+describes technical evidence, not permission to deploy or circulate a preview.
+The [grounding review](RAG_GROUNDING_REVIEW.md) records a later local sample with
+six pending human adjudications; the older 19 aggregate warnings below remain
+historical, not an additional adjudicated finding or an automatic scientific pass.
+
 **State: `rag-preview-ready` for controlled founder review only.**
 The local hardening implementation passes the checks below. It has **not been
 deployed**. Live measurements describe the previously deployed founder-review
