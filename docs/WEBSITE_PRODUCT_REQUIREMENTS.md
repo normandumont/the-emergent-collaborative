@@ -1,5 +1,15 @@
 # The Emergent Collaborative: Website Product Requirements
 
+> **3 December 2026 reconciliation:** preserve the requirement/acceptance IDs and
+> enduring boundaries below. The October static-only scope, three-page/landing
+> structure, visual restrictions, and PH assertions are dated phase requirements,
+> not a complete approved contract for the later Ask/multi-page implementation.
+> [README](../README.md#current-repository) describes observed source; the
+> [release register](RELEASE_READINESS.md) distinguishes approval from evidence and
+> unknown status. New significant changes follow the
+> [development workflow](DEVELOPMENT_WORKFLOW.md) and incrementally reviewed
+> OpenSpec contracts; implementation alone does not amend requirements.
+
 ## Founder clarification — 29 October 2026 (current acceptance addendum)
 
 The current Meridian Station website must explicitly describe the intended

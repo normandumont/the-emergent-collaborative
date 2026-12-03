@@ -1,5 +1,23 @@
 # Ask Parkinson's Insights — local prototype
 
+## Documentation authority - 3 December 2026
+
+Ask is included in the normal static build with external `/ask.js` and the
+same-origin `/api/ask` rewrite. Development-only/no-client-script descriptions
+below are historical implementation stages, not current exclusions. This file
+owns architecture/setup and dated evidence; the
+[release register](RELEASE_READINESS.md#current-release-register---3-december-2026)
+owns permission and PH dispositions. Presence of disclosures/dates, a historical
+deployment, or passing tests does not establish approval.
+
+The current telemetry whitelist is in [RAG readiness](RAG_READINESS.md#telemetry-and-privacy).
+The initial adapter now verifies both the runtime JSON and checksum sidecar;
+the original single-input/logging summaries below describe earlier revisions.
+Command blocks mix local checks with explicitly operated snapshot export and
+live/hosted tests. Select only authorized checks using the
+[development workflow](DEVELOPMENT_WORKFLOW.md#validation-is-not-authorization);
+do not execute a whole block as routine validation.
+
 ## Readiness hardening
 
 See [RAG readiness](RAG_READINESS.md) for the current validation report, bounded

@@ -1,4 +1,75 @@
-# Phase 1 Release Readiness
+# Release readiness
+
+## Current release register - 3 December 2026
+
+This register owns publication and operational release decisions under the
+founder-approved [development workflow](DEVELOPMENT_WORKFLOW.md).
+**No new preview update, circulation, production release, configuration change,
+or removal of noindex is authorized.** The 3 December founder decision approves
+methodology/documentation and reconciliation only. It is not retroactive approval
+of application changes or past operations.
+
+### Evidence and authority reconciliation
+
+| Category | Recorded basis | Current disposition |
+| --- | --- | --- |
+| Recorded founder approval | 23/29 October decision records below: name/headline, concise origin, contact/operator policy, product direction, and that phase's visual decisions | Preserve those decisions and their scope; they do not establish acceptance of later routes, presentation, AI behavior, or release candidates. |
+| Verified source state | `src\pages` has nine page sources; homepage includes Ask; `/ask.js` is external; `firebase.json` rewrites `/api/ask`; privacy/footer contain dates; shared layout retains noindex | Implementation facts, not permission or proof of the truth/approval of displayed disclosures. No application/configuration changes were made in this reconciliation. |
+| Recorded historical test evidence | [Ask record](AI_QUESTION_PROTOTYPE.md) and [RAG readiness](RAG_READINESS.md) report local checks and a previously deployed founder-review revision with hosted tests | Retain as historical evidence, not tests rerun on this candidate or authorization for the deployment. Current remote configuration, expiry, serving revision, and historical approval linkage were not reverified. |
+| Scientific review pending | [Grounding review](RAG_GROUNDING_REVIEW.md) records a new seven-answer sample with six unadjudicated candidates; older 19 warnings were aggregate-only | Human appraisal remains pending. Neither sample is a scientific pass/fail verdict; do not combine them into one count or silently close them. |
+| Methodology approval | Founder decision, 3 December 2026, following the repository assessment | Copilot + OpenSpec hybrid adopted; scoped instructions, personal skills, traceability, and documentation reconciliation authorized. No corpus lifecycle work is authorized. |
+| Unknown historical status | Full approval/revision chain for later multi-page presentation, notice dates/disclosures, and historical hosted operations is not established by the reviewed register | Locate the original decisions/evidence or seek an explicit new disposition. Do not invent dates, reviewers, permissions, or a retrospective release approval. |
+
+### PH reconciliation
+
+`src\content\site.ts` still retains PH-04/10/11/13/14 pending strings, while the
+current pages render dates/disclosures instead of those placeholders. Registry
+presence is not proof of a rendered open marker; absence from HTML is not proof
+that a human gate closed. Source/test constants remain unchanged.
+
+| Gate | Observed implementation | Decision/evidence still required |
+| --- | --- | --- |
+| PH-04, public content review | Footer displays 31 October 2026 | Establish the actual reviewed scope/revision and founder-approved final public review/date; the displayed date does not prove current content acceptance. |
+| PH-10, delivery/security processing | Privacy page describes Hosting/Functions logs and application non-persistence; RAG record documents metadata-only logging | Verify applicable configuration, provider/platform fields, access and retention, and operator approval for the candidate. Browser tests cannot establish backend retention. |
+| PH-11, providers/international processing | Privacy page names Google/Firebase, OpenAI, and Cloudflare and describes processing | Establish applicable provider arrangements/disclosures and their approval; region and prose alone do not prove all locations, recipients, or terms. |
+| PH-13, notice effective date | Privacy page displays 31 October 2026 | Recover the actual approval/effective-scope evidence or obtain a new explicit disposition. Do not infer it from implementation or silently change the date. |
+| PH-14, notice review date | Privacy page displays 13 November 2026 | Recover the notice-review evidence and approval for actual processing/current candidate, or obtain a new explicit disposition. |
+| Other PH decisions | Historical resolved dispositions are preserved below | No blanket reopening or new closure is asserted. Verify applicability when preparing a release, especially where presentation has since changed. |
+
+These are **pending decision/evidence reconciliations**, not a declaration that
+the old five placeholders are rendered, nor that all other release reviews are
+complete. This documentation pass does not alter public wording, dates, source
+registries, tests, or publication controls.
+
+### Release states and next decisions
+
+| Gate | Current disposition |
+| --- | --- |
+| Local implementation acceptance | Prior software checks are recorded, not rerun by this documentation change. New documentation/configuration checks do not recertify application behavior. |
+| Verification-only preview | Historical preview operation/tests are recorded. Another exposure/update requires explicit authorization for exact artifact, project/site/channel, deployer, expiry, cost/privacy scope, verification, and rollback/removal owner. |
+| Share-ready preview | No new circulation approval established. Requires reviewed disclosures, evidence/PH dispositions, known limitations, and explicit founder approval of audience and candidate. |
+| Production | Not authorized. Noindex remains. Scientific, privacy/licensing, abuse/cost, operational, content/accessibility/device/performance reviews and a reproducible release/rollback record remain required. |
+
+The existing-build offline assessment on 3 December recorded `preview:check`
+passing and `release:check` failing for noindex on nine pages. This was not a fresh
+source-to-build verification or a hosted test. A checker pass never closes the
+decisions above. The hardened RAG revision is described as undeployed in its
+readiness record; the currently serving revision is unknown to this task.
+
+The [preview plan](PREVIEW_DEPLOYMENT_PLAN.md) supplies a gated procedure, not
+permission. The [withdrawal runbook](RAG_WITHDRAWAL_RUNBOOK.md) retains separate
+containment/governance/vector/snapshot/deployment approvals. Noindex/CORS are not
+authentication. Commit/push, PubMed lifecycle work, vector mutation, snapshot
+export, Firebase changes, deployment, and publication remain outside this
+methodology adoption and await separately scoped founder review/authorization.
+
+## Historical phase records
+
+**Everything below is preserved evidence for the phase/artifact described, not a
+parallel current release instruction.** In particular, "current", "exact five",
+"no deployment", static-only exclusions, three-page counts, and old readiness
+states below refer to their original passes. They do not override the reconciled
+register above, establish current remote state, or authorize an action.
 
 ## Local AI question experiment — separate authorization, not public readiness
 

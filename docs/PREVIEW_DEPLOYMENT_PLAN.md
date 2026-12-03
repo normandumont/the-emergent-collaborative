@@ -2,6 +2,38 @@
 
 **Status: local update only. Do not execute deployment/setup commands now.**
 
+## Current procedure boundary - 3 December 2026
+
+The [release register](RELEASE_READINESS.md#current-release-register---3-december-2026)
+owns approval and PH dispositions. Current source includes nine pages, `/ask.js`,
+and the `/api/ask` Functions rewrite; the static-only/no-script/no-backend
+assumptions in the October preparation record below are historical.
+Later hosted tests/preview activity are recorded in
+[Ask evidence](AI_QUESTION_PROTOTYPE.md) and [RAG readiness](RAG_READINESS.md);
+they do not establish historical authorization or today's serving revision/expiry.
+
+For any future separately approved candidate, retain the three distinct gates
+below: permission for verification-only exposure, evidence collection, then
+permission for circulation. Select the actual current artifact/configurations
+and affected package checks from [README](../README.md#local-development-and-checks),
+not the old three-page command checklist. Record an immutable revision/build
+inventory, actual project/site/channel/deployer/expiry, approved API configuration
+and processing scope, applicable PH dispositions, and recovery/removal ownership.
+Functions, flag/configuration changes, and RAG packaging/rollout need their own
+explicit scope; a Hosting upload is not permission for any of them.
+
+Check `preview:check` for scaffold markers and record the expected noindex-blocked
+`release:check` result without weakening either check. Confirm the current
+same-origin Ask script/API and CSP, privacy disclosures, no application storage,
+and human scientific-review limitations rather than asserting no JavaScript/API.
+Hosted/provider checks require explicit permission even when they are read-only.
+Resolve unknown facts and approvals through the release register; do not assume
+displayed dates closed PH gates or recreate resources because `.firebaserc` is absent.
+
+All commands below are historical templates, **not an executable current release
+script**. Revalidate each against the approved candidate and installed CLI before
+an authorized operation. No new deployment/configuration/circulation is approved.
+
 ## Current clarification — 29 October 2026
 
 The founder reports that verification-only project **`meridian-station-preview`**

@@ -1,5 +1,13 @@
 # The Emergent Collaborative: Founding Product Brief
 
+> **3 December 2026 reading boundary:** this discovery record and its October
+> clarification preserve intent and historical evidence, not a current inventory.
+> Later Ask/multi-page source is described in [README](../README.md#current-repository).
+> Phase-specific runtime exclusions and implementation-status statements below do
+> not override the [reconciled release register](RELEASE_READINESS.md) or prove
+> approval of later work. Use [development workflow](DEVELOPMENT_WORKFLOW.md) for
+> change/acceptance traceability; preserve the founding scientific/privacy principles.
+
 ## Founder clarification — 29 October 2026 (current direction)
 
 Meridian Station is a research and technology initiative exploring how scientific

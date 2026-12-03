@@ -1,6 +1,21 @@
 # Phase 1 implementation plan
 
-Status: **Meridian Station** (previously The Emergent Collaborative), local Ride-derived visual redesign. Section 19 supersedes Fieldnotes Laboratory, its Source fonts, narrow reading spine and warm-paper palette wherever they conflict with the new founder direction. Section 18's product content and PH-17 remain authoritative. Only PH-04/10/11/13/14 remain unresolved. No deployment/update or production-domain connection is authorized.
+## Current-state reconciliation - 3 December 2026
+
+This document preserves the original implementation plans and their phase-specific
+evidence. Sections 18/19 record the October product/visual decisions, not the
+entire current multi-page presentation or current approval status.
+The source now has nine pages, Ask in the normal build, external `/ask.js`, and a
+Hosting API rewrite; see [README](../README.md#current-repository).
+Their presence is an observation, not an inferred founder authorization.
+
+Use the [development workflow](DEVELOPMENT_WORKFLOW.md) for new work and the
+[reconciled release register](RELEASE_READINESS.md#current-release-register---3-december-2026)
+for current decisions. Old route counts, five rendered PH markers, static-only
+runtime exclusions, and "current" design declarations below apply to their dated
+artifacts. Requirements/acceptance IDs remain traceability inputs; do not revert
+the application to a historical plan or fabricate approval for later changes.
+No application, Firebase, corpus, or deployment work is authorized by this update.
 
 ## 19. Ride-derived visual redesign — 29 October 2026
 

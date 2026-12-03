@@ -1,5 +1,14 @@
 # Site Information Architecture
 
+> **3 December 2026 reconciliation:** the P0-P9/U1 single-page navigation and
+> four/seven-link counts below describe the October artifact. Current source has
+> nine pages and different navigation; see [README](../README.md#current-repository).
+> This observation does not establish approval of those later changes.
+> Preserve enduring content/scientific/privacy constraints and existing requirement
+> IDs; use [release decisions](RELEASE_READINESS.md) and the
+> [development workflow](DEVELOPMENT_WORKFLOW.md), not a historical layout, for
+> authority and traceability. The dated amendments below are historical.
+
 > **Current visual presentation amendment — 29 October 2026:** the founder's
 > subsequent Ride-derived redesign retains the P0-P9/U1 reading order, four
 > primary and seven secondary destinations, content boundaries and safe contact
