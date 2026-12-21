@@ -6,8 +6,10 @@ import { hash, type LocalStore } from "../shared/storage.js";
 import { RagError } from "../shared/logging.js";
 import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
+import { refuseCandidate } from "../shared/workspace-role.js";
 
 export async function indexingManifest(store: LocalStore) {
+  await refuseCandidate(store);
   const manifest = await readManifest(store);
   if (!manifest)
     throw new RagError(

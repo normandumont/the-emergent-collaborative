@@ -46,6 +46,12 @@ Evidence, Experience and Exploration remain distinct. Metadata classification
 is not critical appraisal, clinical validation or a treatment recommendation.
 No private health data is involved; do not enter it into development queries.
 
+For isolated, explicitly selected manual review batches, see
+[manual research candidates](docs/RESEARCH_CANDIDATES.md). The `rag:candidate`
+CLI reuses ingestion/governance without changing the active corpus. Scientific
+approval never enables upload, runtime export or serving; operations require
+separate authorization.
+
 ## Source APIs and usage policy
 
 PubMed uses [NCBI E-utilities](https://eutilities.github.io/site/Reference_Guide/a_reference/):

@@ -117,19 +117,26 @@ export function parseRegistry(
 
 export async function loadConfig(
   env: NodeJS.ProcessEnv = process.env,
+  suppliedRegistry?: Pick<Config, "queries" | "rules">,
 ): Promise<Config> {
-  const files = await Promise.all(
-    ["pubmed-queries", "topics", "evidence-rules"].map(async (name) => {
-      try {
-        return JSON.parse(
-          await readFile(path.join(RAG_ROOT, "config", `${name}.json`), "utf8"),
-        ) as unknown;
-      } catch {
-        throw new RagError("configuration", "Cannot read RAG configuration.");
-      }
-    }),
-  );
-  const registry = parseRegistry(files[0], files[1], files[2]);
+  let registry = suppliedRegistry;
+  if (!registry) {
+    const files = await Promise.all(
+      ["pubmed-queries", "topics", "evidence-rules"].map(async (name) => {
+        try {
+          return JSON.parse(
+            await readFile(
+              path.join(RAG_ROOT, "config", `${name}.json`),
+              "utf8",
+            ),
+          ) as unknown;
+        } catch {
+          throw new RagError("configuration", "Cannot read RAG configuration.");
+        }
+      }),
+    );
+    registry = parseRegistry(files[0], files[1], files[2]);
+  }
   const apiKey = env["NCBI_API_KEY"]?.trim() || null;
   const tool = env["NCBI_TOOL"] ?? "meridian-station-rag-prototype";
   const email = env["NCBI_EMAIL"] ?? "contact@meridianstation.org";

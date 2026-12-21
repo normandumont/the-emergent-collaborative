@@ -1,5 +1,5 @@
 ---
-applyTo: "rag/config/*.json,rag/corpus/**/*.ts,rag/discovery/**/*.ts,rag/ingestion/**/*.ts,rag/indexing/**/*.ts,rag/retrieval/**/*.ts,rag/shared/**/*.ts,rag/scripts/**/*.ts,rag/tests/**/*.mjs,rag/docs/**/*.md,rag/README.md"
+applyTo: "rag/config/*.json,rag/candidates/**/*.ts,rag/corpus/**/*.ts,rag/discovery/**/*.ts,rag/ingestion/**/*.ts,rag/indexing/**/*.ts,rag/retrieval/**/*.ts,rag/shared/**/*.ts,rag/scripts/**/*.ts,rag/tests/**/*.mjs,rag/docs/**/*.md,rag/README.md"
 ---
 
 # Research pipeline

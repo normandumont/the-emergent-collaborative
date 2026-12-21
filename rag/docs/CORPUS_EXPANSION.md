@@ -5,6 +5,12 @@ configured PubMed/PMC services are used for acquisition. No OpenAI key is
 required or read, and no discovery, ingestion, preparation or reporting entrypoint
 imports vector indexing. There is no vector-sync step.
 
+Manually supplied articles use the separate
+[candidate lifecycle](RESEARCH_CANDIDATES.md), not an implicit override of these
+active-corpus defaults. Candidate batches pin a read-only baseline; omitted
+baseline articles are never removals, and human inclusion decisions do not
+authorize external upload or serving.
+
 ## Planned and authorized execution
 
 ```powershell

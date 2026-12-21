@@ -13,6 +13,7 @@ playwright-report/
 blob-report/
 playwright/.cache/
 test-results/
+rag/candidate-workspaces/
 *.[zZ][iI][pP]
 functions/lib/
 functions/runtime/
