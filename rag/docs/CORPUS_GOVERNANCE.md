@@ -4,6 +4,12 @@ This is a deterministic, local preparation policy for public research sources.
 It is not clinical appraisal, a medical recommendation, or production retrieval.
 Evidence is kept separate from personal Experience and technology Exploration.
 
+[Manual research candidates](RESEARCH_CANDIDATES.md) add isolated submissions-only
+batches and version-bound human decisions. Candidate preparation reuses this policy
+but always disables upload; scientific inclusion approval grants no external rights,
+vector synchronization or serving authorization. Legacy active-corpus behavior below
+is unchanged.
+
 ## Policy version 1
 
 `config\corpus-policy.json` controls publication types, populations, year bounds,

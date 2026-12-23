@@ -12,6 +12,7 @@
     "skipLibCheck": true
   },
   "include": [
+    "candidates/**/*.ts",
     "discovery/**/*.ts",
     "ingestion/**/*.ts",
     "shared/**/*.ts",

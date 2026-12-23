@@ -29,6 +29,7 @@ export async function ingest(
   config: Config,
   ids: string[],
   refresh = false,
+  onComplete?: (pmid: string) => Promise<void>,
 ): Promise<IngestionSummary> {
   const requested = deduplicate(ids);
   const catalog = await store.catalog();
@@ -202,6 +203,8 @@ export async function ingest(
         error(pmid, failure);
       }
       await store.saveCatalog(catalog);
+      if (catalog.articles[pmid]?.status === "normalized")
+        await onComplete?.(pmid);
     }
   }
   await store.writeJson(`ingestion-runs/${summary.runId}.json`, summary);

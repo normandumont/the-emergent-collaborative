@@ -1,9 +1,14 @@
 import type { Config } from "../shared/config.js";
 import { object } from "../shared/config.js";
-import type { CorpusState, Provenance } from "../shared/article-schema.js";
-import { hash, isCorpusState, type LocalStore } from "../shared/storage.js";
+import type {
+  CorpusState,
+  Provenance,
+  RelatedArticle,
+} from "../shared/article-schema.js";
+import { hash, type LocalStore } from "../shared/storage.js";
 import { RagError, StorageError, category, log } from "../shared/logging.js";
 import { stableJson } from "../shared/json.js";
+import { candidateRole } from "../shared/workspace-role.js";
 export { stableJson } from "../shared/json.js";
 import { PubmedClient } from "../discovery/pubmed-client.js";
 import { fetchPubmed, type FetchedPubmed } from "../ingestion/fetch-pubmed.js";
@@ -16,8 +21,15 @@ import {
 import { loadCorpusConfig } from "./config.js";
 import { classifyArticle } from "./classification.js";
 import { evaluateCorpus } from "./policy.js";
-import { disableManifest } from "./manifest.js";
+import { disableManifest, readManifest } from "./manifest.js";
 import { retrievalDocument } from "./documents.js";
+import {
+  parseDecision,
+  governanceRestrictions,
+  restrictionFlags,
+  historicalPublicationEvidence,
+  publicationFlags,
+} from "./decisions.js";
 import type {
   CorpusConfig,
   CorpusDecision,
@@ -33,7 +45,7 @@ function lifecycle(
   dates?: { discovered: string; ingested: string; normalized: string },
 ): CorpusDecision["lifecycle"] {
   const initial: CorpusDecision["lifecycle"] =
-    !previous && dates
+    previous?.lifecycle[0]?.state !== "discovered" && dates
       ? [
           { state: "discovered", at: dates.discovered },
           { state: "ingested", at: dates.ingested },
@@ -49,73 +61,10 @@ function lifecycle(
   if (status === "active") states.push("eligible");
   states.push(status);
   return [
-    ...(previous?.lifecycle ?? initial),
+    ...initial,
+    ...(previous?.lifecycle ?? []),
     ...states.map((state) => ({ state, at })),
   ];
-}
-
-function parseDecision(
-  data: unknown,
-  dependency: string,
-): CorpusDecision | null {
-  if (data === null) return null;
-  const digest = (item: unknown): item is string =>
-    typeof item === "string" && /^[a-f0-9]{64}$/.test(item);
-  const list = (item: unknown): item is string[] =>
-    Array.isArray(item) && item.every((value) => typeof value === "string");
-  if (
-    !object(data) ||
-    data["dependencySha256"] !== dependency ||
-    typeof data["evaluatedAt"] !== "string" ||
-    !Number.isFinite(Date.parse(data["evaluatedAt"])) ||
-    !Array.isArray(data["lifecycle"]) ||
-    typeof data["pmid"] !== "string" ||
-    !/^[1-9]\d{0,8}$/.test(data["pmid"]) ||
-    typeof data["policyVersion"] !== "number" ||
-    !digest(data["policySha256"]) ||
-    !digest(data["taxonomySha256"]) ||
-    !digest(data["normalizedRecordSha256"]) ||
-    !digest(data["baseNormalizedSha256"]) ||
-    !digest(data["dependencySha256"]) ||
-    typeof data["eligible"] !== "boolean" ||
-    typeof data["retrievalEnabled"] !== "boolean" ||
-    !isCorpusState(data["status"]) ||
-    !list(data["reasons"]) ||
-    !list(data["warnings"]) ||
-    (data["contentScope"] !== "full-text-retrievable" &&
-      data["contentScope"] !== "abstract-only-retrievable" &&
-      data["contentScope"] !== "metadata-only" &&
-      data["contentScope"] !== "excluded")
-  )
-    throw new RagError("storage", "Invalid cached corpus decision.");
-  const events: CorpusDecision["lifecycle"] = [];
-  for (const event of data["lifecycle"] as unknown[]) {
-    if (
-      !object(event) ||
-      !isCorpusState(event["state"]) ||
-      typeof event["at"] !== "string" ||
-      !Number.isFinite(Date.parse(event["at"]))
-    )
-      throw new RagError("storage", "Invalid corpus lifecycle history.");
-    events.push({ state: event["state"], at: event["at"] });
-  }
-  return {
-    pmid: data["pmid"],
-    evaluatedAt: data["evaluatedAt"],
-    policyVersion: data["policyVersion"],
-    policySha256: data["policySha256"],
-    taxonomySha256: data["taxonomySha256"],
-    normalizedRecordSha256: data["normalizedRecordSha256"],
-    baseNormalizedSha256: data["baseNormalizedSha256"],
-    dependencySha256: data["dependencySha256"],
-    eligible: data["eligible"],
-    retrievalEnabled: data["retrievalEnabled"],
-    status: data["status"],
-    contentScope: data["contentScope"],
-    reasons: data["reasons"],
-    warnings: data["warnings"],
-    lifecycle: events,
-  };
 }
 
 function checkNormalized(data: unknown, id: string): void {
@@ -149,7 +98,42 @@ export async function prepareCorpus(
   store: LocalStore,
   config: Config,
   supplied?: CorpusConfig,
+  candidate?: {
+    identity: string;
+    inherited: Record<
+      string,
+      {
+        retracted: boolean;
+        expressionOfConcern: boolean;
+        superseded: boolean;
+        duplicatePublication: boolean;
+        manuallyDisabled: boolean;
+        evidence: string[];
+        relationships: RelatedArticle[];
+        publicationNotice?: boolean;
+      }
+    >;
+  },
 ): Promise<{ manifest: RetrievalManifest; errors: number; changed: number }> {
+  if ((await candidateRole(store)) !== !!candidate)
+    throw new RagError(
+      "storage",
+      "Candidate preparation requires its explicit governance context.",
+    );
+  const known = new Map<
+    string,
+    Awaited<ReturnType<typeof governanceRestrictions>>
+  >();
+  if (candidate) {
+    const evidence = await historicalPublicationEvidence(store);
+    const catalog = await store.catalog();
+    const manifest = await readManifest(store);
+    for (const id of new Set([
+      ...Object.keys(catalog.articles),
+      ...(manifest?.entries.map((entry) => entry.pmid) ?? []),
+    ]))
+      known.set(id, await governanceRestrictions(store, id, evidence));
+  }
   const previous = await disableManifest(store, "preparation-in-progress");
   const corpus = supplied ?? (await loadCorpusConfig());
   const catalog = await store.catalog();
@@ -225,7 +209,26 @@ export async function prepareCorpus(
     const old = previous?.entries.find((item) => item.pmid === id);
     const base = await store.read(`normalized/${id}.json`);
     if (base === null && entry.status === "discovered" && !old) continue;
+    if (
+      candidate &&
+      base === null &&
+      !old &&
+      (await store.read(`raw/pubmed/${id}.json`)) === null
+    )
+      continue;
     const baseSha = hash(base ?? "");
+    const restrictions = known.get(id);
+    const observedReasons = [
+      ...(restrictions?.retracted ? ["retracted"] : []),
+      ...(restrictions?.expressionOfConcern ? ["expression-of-concern"] : []),
+      ...(restrictions?.superseded ? ["superseded"] : []),
+      ...(restrictions?.duplicatePublication ? ["duplicate-publication"] : []),
+      ...(restrictions?.publicationNotice ? ["publication-notice"] : []),
+      ...(restrictions?.manuallyDisabled ||
+      (candidate && corpus.policy.retrievalDisabledPmids.includes(id))
+        ? ["inherited-manual-disable"]
+        : []),
+    ];
     let reference = `normalized/${id}.json`;
     try {
       if (failures.has(id)) throw failures.get(id);
@@ -253,7 +256,7 @@ export async function prepareCorpus(
         id,
         [...records.values()].map((item) => item.record),
       );
-      const supporting: Provenance[] = [];
+      const supporting: Provenance[] = [...(restrictions?.provenance ?? [])];
       for (const relation of incoming) {
         const failedNotice = failures.get(relation.sourcePmid);
         if (failedNotice) throw failedNotice;
@@ -281,9 +284,20 @@ export async function prepareCorpus(
       );
       normalized.publicationStatus = publicationStatus(
         pubmed.record.articleTypes,
-        [...pubmed.record.publicationStatus.relationships, ...incoming],
+        [
+          ...new Map(
+            [
+              ...pubmed.record.publicationStatus.relationships,
+              ...incoming,
+              ...(restrictions?.relationships ?? []),
+            ].map((relation) => [stableJson(relation), relation]),
+          ).values(),
+        ],
         pubmed.record.publicationMetadata.retractionHistory,
       );
+      if (restrictions)
+        for (const flag of publicationFlags)
+          normalized.publicationStatus[flag] ||= restrictions[flag];
       if (old) {
         reference = `corpus/versions/${id}/${old.normalizedRecordSha256}.json`;
         const historical = await store.read(
@@ -338,18 +352,63 @@ export async function prepareCorpus(
             ),
         ),
       );
+      const inherited = candidate?.inherited[id];
+      if (inherited) {
+        const merged = publicationStatus(
+          normalized.classification.articleTypes,
+          [
+            ...normalized.publicationStatus.relationships,
+            ...inherited.relationships,
+          ],
+          normalized.publicationMetadata?.retractionHistory,
+        );
+        for (const flag of publicationFlags)
+          merged[flag] ||= normalized.publicationStatus[flag];
+        for (const flag of [
+          "retracted",
+          "expressionOfConcern",
+          "superseded",
+          "duplicatePublication",
+        ] as const)
+          merged[flag] ||= inherited[flag];
+        normalized.publicationStatus = merged;
+      }
       const article = classifyArticle(
         { ...normalized, publicationStatus: normalized.publicationStatus },
         corpus.topics,
       );
       const normalizedText = stableJson(article);
       const normalizedSha = hash(normalizedText);
-      const result = evaluateCorpus(
+      const assessment = evaluateCorpus(
         article,
         corpus.policy,
         config.queries.map((query) => query.id),
         entry.status,
       );
+      const manuallyDisabled =
+        !!inherited?.manuallyDisabled ||
+        corpus.policy.retrievalDisabledPmids.includes(id) ||
+        !!restrictions?.manuallyDisabled;
+      const publicationNotice =
+        !!restrictions?.publicationNotice || !!inherited?.publicationNotice;
+      const result = candidate
+        ? {
+            ...assessment,
+            retrievalEnabled: false,
+            status:
+              assessment.status === "active"
+                ? ("retrieval-disabled" as const)
+                : assessment.status,
+            reasons: [
+              ...new Set([
+                ...assessment.reasons,
+                "candidate-upload-disabled",
+                ...(manuallyDisabled ? ["inherited-manual-disable"] : []),
+                ...(publicationNotice ? ["inherited-publication-notice"] : []),
+              ]),
+            ].sort(),
+          }
+        : assessment;
       const dependency = hash(
         stableJson({
           normalizedSha,
@@ -357,9 +416,23 @@ export async function prepareCorpus(
           result,
           policySha: corpus.policySha256,
           taxonomySha: corpus.taxonomySha256,
+          ...(candidate ? { candidate } : {}),
         }),
       );
       const decisionPath = `corpus/decisions/${id}/${dependency}.json`;
+      if (candidate)
+        await store.immutable(
+          `candidate-assessments/${id}/${dependency}.json`,
+          stableJson({
+            assessment,
+            inherited: inherited ?? null,
+            blocked:
+              !assessment.retrievalEnabled ||
+              manuallyDisabled ||
+              publicationNotice,
+            context: candidate.identity,
+          }),
+        );
       reference = decisionPath;
       const cached = parseDecision(await store.json(decisionPath), dependency);
       const prior = old
@@ -484,6 +557,7 @@ export async function prepareCorpus(
           error: category(error),
           failureCode: diagnostic.failureCode,
           reference: diagnostic.reference,
+          ...(candidate ? { candidate, observedReasons } : {}),
         }),
       );
       const decisionPath = `corpus/decisions/${id}/${dependency}.json`;
@@ -505,9 +579,32 @@ export async function prepareCorpus(
           `preparation-error:${category(error)}`,
           `technical-error:${diagnostic.failureCode}`,
           `technical-reference:${diagnostic.reference}`,
+          ...observedReasons,
         ],
         warnings: [],
-        lifecycle: cached?.lifecycle ?? lifecycle(null, "error", false, at),
+        lifecycle:
+          cached?.lifecycle ??
+          lifecycle(
+            old
+              ? parseDecision(
+                  await store.json(old.decisionPath),
+                  old.dependencySha256,
+                )
+              : null,
+            "error",
+            false,
+            at,
+            base !== null
+              ? {
+                  discovered: entry.firstDiscoveredAt,
+                  ingested:
+                    records.get(id)?.provenance.retrievedAt ??
+                    entry.lastIngestedAt ??
+                    at,
+                  normalized: entry.lastIngestedAt ?? at,
+                }
+              : undefined,
+          ),
       };
       await store.immutable(decisionPath, stableJson(failure));
       await store.versionedJson(`corpus/decisions/${id}/current.json`, failure);

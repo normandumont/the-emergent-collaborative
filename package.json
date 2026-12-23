@@ -22,6 +22,7 @@
     "release:check": "node scripts/release-check.mjs",
     "preview:check": "node scripts/release-check.mjs --preview",
     "rag:search": "npm --prefix rag run search --",
+    "rag:candidate": "npm --prefix rag run candidate --",
     "rag:discover-all": "npm --prefix rag run discover-all --",
     "rag:ingest": "npm --prefix rag run ingest --",
     "rag:ingest-query": "npm --prefix rag run ingest-query --",
